@@ -37,6 +37,17 @@ const Todo = () => {
       }),
     );
   };
+  const handleDelete = (id: number) => {
+    setLists(
+      lists.filter((item) => {
+        if (item.id === id) {
+          return false;
+        } else {
+          return true;
+        }
+      }),
+    );
+  };
   //const getValue = (e) => {
   // console.log(e);
   //setTitle(e.target.value);
@@ -49,6 +60,7 @@ const Todo = () => {
         {lists.map((list) => (
           <li className={styles.item} key={list.id}>
             {list.name}
+            <button onClick={() => handleDelete(list.id)}> Delete</button>
             <input
               type="checkbox"
               checked={list.completed}
@@ -58,13 +70,17 @@ const Todo = () => {
         ))}
       </ul>
       <input
+        className={styles.taskInput}
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         //   onChange={getValue}
         //   onChange={(e) => getValue(e)}
       />
-      <button onClick={handleAdd}> Add </button>
+      <button className={styles.add} onClick={handleAdd}>
+        {" "}
+        Add{" "}
+      </button>
     </main>
   );
 };

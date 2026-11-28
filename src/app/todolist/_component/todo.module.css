@@ -24,3 +24,11 @@
   width: 200px;
   white-space: nowrap;
 }
+.taskInput {
+  width: 280px;
+  padding: 5px;
+}
+.add {
+  width: 50px;
+  background-color: lightseagreen;
+}
